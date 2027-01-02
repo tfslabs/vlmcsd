@@ -47,6 +47,8 @@ For advanced build with `make`, you can use
 make help
 ```
 
+> Note: for documentation, it is required to have `groff` and `bsdextrautils` installed.
+
 ### With Docker container
 
 To build, `Dockerfile` are provided in the `.docker` folder. Note that the multi-arch may need to include `--platform`. Currently, `vlmcsd` supports these following architecture
