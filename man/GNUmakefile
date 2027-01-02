@@ -1,9 +1,15 @@
 ################################################################################
+## Make docs file
+# Possible prefix
+# `vlmcs` - vlmcs.1
+# `vlmcsd` - vlmcsd.7, vlmcsd.8
+# `vlmcsdmulti` - vlmcsdmulti.1
+# `vlmcsd.ini` - vlmcsd.ini.5
+################################################################################
 
 .PHONY: clean
 
-
-PDFDOCS = vlmcs.1.pdf vlmcsd.7.pdf vlmcsd.8.pdf vlmcsdmulti.1.pdf vlmcsd.ini.5.pdf vlmcsd-floppy.7.pdf
+PDFDOCS = vlmcs.1.pdf vlmcsd.7.pdf vlmcsd.8.pdf vlmcsdmulti.1.pdf vlmcsd.ini.5.pdf
 HTMLDOCS = $(PDFDOCS:.pdf=.html)
 UNIXDOCS = $(PDFDOCS:.pdf=.unix.txt)
 DOSDOCS = $(PDFDOCS:.pdf=.dos.txt)
@@ -22,8 +28,6 @@ DOSDOCS = $(PDFDOCS:.pdf=.dos.txt)
 	groff -P -c -Tascii -mandoc -c $< | col -bx > $@
 
 %.dos.txt : %.unix.txt
-#	unix2dos -n $< $@
-#	sed -e 's/$$/\r/' $< > $@
 	awk 'sub("$$", "\r")' $< > $@
 
 alldocs : $(UNIXDOCS) $(HTMLDOCS) $(PDFDOCS) $(DOSDOCS)
